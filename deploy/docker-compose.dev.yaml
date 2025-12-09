@@ -1,0 +1,23 @@
+# docker compose -f deploy/docker-compose.dev.yaml --env-file deploy/.env.development up -d
+# docker compose -f deploy/docker-compose.dev.yaml up -d
+# docker compose -f deploy/docker-compose.dev.yaml down
+
+name: web-student-tracker-dev
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-dev
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASS:-12345}
+    volumes:
+      - ../data/mysql:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge

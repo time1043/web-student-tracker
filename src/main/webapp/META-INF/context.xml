@@ -1,0 +1,36 @@
+<Context>
+    <!--
+    DBCP 2.x
+    maxTotal, maxIdle, maxWaitMillis
+    com.mysql.cj.jdbc.Driver
+    mysql-connector-java-8.x.x.jar
+    -->
+    <Resource name="jdbc/web_student_tracker"
+              auth="Container"
+              type="javax.sql.DataSource"
+              maxTotal="20"
+              maxIdle="5"
+              maxWaitMillis="10000"
+              username="webstudent"
+              password="webstudent"
+              driverClassName="com.mysql.cj.jdbc.Driver"
+              url="jdbc:mysql://localhost:3306/web_student_tracker?useUnicode=true&amp;characterEncoding=UTF-8"/>
+    <!--     url="jdbc:mysql://localhost:3306/web_student_tracker?useSSL=false&amp;serverTimezone=UTC" -->
+
+    <!--
+    DBCP 1.x
+    maxActive, maxIdle, maxWait
+    com.mysql.jdbc.Driver
+    mysql-connector-java-5.x.x.jar
+    -->
+    <!-- <Resource name="jdbc/web_student_tracker" -->
+    <!--           auth="Container" -->
+    <!--           type="javax.sql.DataSource" -->
+    <!--           maxActive="20" -->
+    <!--           maxIdle="5" -->
+    <!--           maxWait="10000" -->
+    <!--           username="webstudent" -->
+    <!--           password="webstudent" -->
+    <!--           driverClassName="com.mysql.jdbc.Driver" -->
+    <!--           url="jdbc:mysql://localhost:3306/web_student_tracker"/> -->
+</Context>
